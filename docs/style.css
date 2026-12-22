@@ -65,12 +65,11 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .fact svg { width: 16px; height: 16px; }
 .head .fact { pointer-events: none; }
 /* Top right of the card: spectators, bots, info */
-.facts { position: absolute; z-index: 1; top: 0; right: 0; display: flex; align-items: center; gap: 8px; animation: rise .5s var(--ease) calc(var(--i) * 60ms) backwards; }
-.facts .fact svg, .info svg { width: 19px; height: 19px; }
-.iconbtn.info { width: 40px; height: 40px; color: var(--muted); }
-.iconbtn.info:hover, .open .info { background: none; color: var(--ink); }
-.facts:not(:has(.info)) { top: 11px; right: 12px; }
-.bubble { position: absolute; z-index: 4; top: 40px; right: 8px; width: min(300px, 100% - 16px); padding: 12px 14px; border-radius: 12px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 14px 40px #0008; font-size: .9375rem; line-height: 1.4; text-wrap: pretty; animation: pop .18s var(--ease); }
+.facts { position: absolute; z-index: 1; top: 0; right: 0; display: flex; align-items: center; animation: rise .5s var(--ease) calc(var(--i) * 60ms) backwards; }
+.fact-button svg { width: 19px; height: 19px; }
+.iconbtn.fact-button { width: 40px; height: 40px; color: var(--muted); }
+.iconbtn.fact-button:hover, .fact-button[aria-expanded="true"] { background: none; color: var(--ink); }
+.bubble { position: absolute; z-index: 4; top: 40px; right: calc(8px + var(--at) * 40px); width: max-content; max-width: min(300px, 100% - 16px - var(--at) * 40px); padding: 12px 14px; border-radius: 12px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 14px 40px #0008; font-size: .9375rem; line-height: 1.4; text-wrap: pretty; animation: pop .18s var(--ease); }
 .bubble.above { top: auto; bottom: calc(100% - 4px); }
 .about { color: var(--muted); font-size: .9375rem; line-height: 1.35; text-wrap: pretty; }
 .status { margin-top: 4px; padding: 2px 9px; border: 1.5px dashed var(--face-line); border-radius: 7px; font-size: .8125rem; font-weight: 700; }

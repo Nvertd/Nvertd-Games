@@ -67,23 +67,26 @@ function card(game, i) {
   const about = text => text[language()] ?? text.en;
   const art = el('span', { className: 'art' }, game.art ? svg('0 0 100 100', game.art) : el('span', { className: 'letter', ariaHidden: 'true' }, game.name[0]));
   const body = el('div', { className: 'body' },
-    // The link covers the whole card, so the info button can sit on top of it.
+    // The link covers the whole card, so the corner buttons can sit on top of it.
     el('div', { className: 'head' }, el('h2', {}, live ? el('a', { href: game.url }, game.name) : game.name), fact(PERSON, t('players', { n: count }), count)),
     el('p', { className: 'about' }, about(game.about)),
     !live && el('span', { className: 'status' }, t(game.status)));
   const box = el('div', { className: live ? 'card live' : 'card' }, art, body);
-  const corner = el('div', { className: 'facts' }, game.spectate && fact(EYE, t('spectate')), game.bots && fact(ROBOT, t('bots')));
+  const corner = el('div', { className: 'facts' });
   const item = el('li', {}, box, corner);
-  if (game.info) addInfo(item, corner, `info-${game.id}`, t('about', { name: game.name }), about(game.info));
+  // Top right of the card, from right to left.
+  if (game.info) addPopup(item, corner, `info-${game.id}`, INFO, t('about', { name: game.name }), about(game.info));
+  if (game.bots) addPopup(item, corner, `bots-${game.id}`, ROBOT, t('bots'), t('bots'));
+  if (game.spectate) addPopup(item, corner, `spectate-${game.id}`, EYE, t('spectate'), t('spectate'));
   item.style.setProperty('--i', i);
   return item;
 }
 
 // Hovering shows the text while the pointer is there; a click or tap keeps it open.
-let closeInfo = null;
-function addInfo(item, corner, id, label, text) {
+let closePopup = null;
+function addPopup(item, corner, id, path, label, text) {
   const bubble = el('p', { id, className: 'bubble', hidden: true }, text);
-  const button = el('button', { type: 'button', className: 'iconbtn info', ariaLabel: label, ariaExpanded: 'false' }, svg('0 0 24 24', INFO));
+  const button = el('button', { type: 'button', className: 'iconbtn fact-button', ariaLabel: label, ariaExpanded: 'false' }, svg('0 0 24 24', path));
   button.setAttribute('aria-controls', id);
   let kept = false;
   const close = () => {
@@ -91,11 +94,11 @@ function addInfo(item, corner, id, label, text) {
     bubble.hidden = true;
     button.ariaExpanded = 'false';
     item.classList.remove('open');
-    if (closeInfo === close) closeInfo = null;
+    if (closePopup === close) closePopup = null;
   };
   const open = () => {
-    if (closeInfo !== close) closeInfo?.();
-    closeInfo = close;
+    if (closePopup !== close) closePopup?.();
+    closePopup = close;
     bubble.hidden = false;
     button.ariaExpanded = 'true';
     item.classList.add('open');
@@ -106,17 +109,18 @@ function addInfo(item, corner, id, label, text) {
   button.onpointerenter = e => { if (e.pointerType === 'mouse') open(); };
   button.onpointerleave = e => { if (e.pointerType === 'mouse' && !kept) close(); };
   button.onclick = () => { if (kept) close(); else { open(); kept = true; } };
-  corner.append(button);
+  bubble.style.setProperty('--at', corner.children.length); // line the text up with its icon
+  corner.prepend(button);
   item.append(bubble);
 }
 // The tap that closes the text does not also open the game underneath.
 let closing = false;
 addEventListener('pointerdown', e => {
-  closing = Boolean(closeInfo) && !e.target.closest?.('.info, .bubble');
-  if (closing) closeInfo();
+  closing = Boolean(closePopup) && !e.target.closest?.('.fact-button, .bubble');
+  if (closing) closePopup();
 });
 addEventListener('click', e => { if (closing && e.target.closest?.('.head a')) e.preventDefault(); closing = false; }, true);
-addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo?.(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closePopup?.(); });
 
 function credit() {
   const parts = { maker: el('strong', {}, 'Nvertd'), claude: el('a', { href: 'https://claude.ai', target: '_blank', rel: 'noopener' }, 'Claude') };
@@ -127,7 +131,7 @@ const order = ['live', 'building', 'planned'];
 const games = [...GAMES].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
 root.style.setProperty('--count', games.length); // for the number of cards per row
 function paint() {
-  closeInfo?.();
+  closePopup?.();
   document.title = $('title').textContent = t('title');
   $('tagline').textContent = t('tagline');
   $('credit').replaceChildren(...credit());
