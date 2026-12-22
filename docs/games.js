@@ -90,8 +90,8 @@ export const GAMES = [
     art: cubeLayers(),
   },
   {
-    id: 'crater-co', name: 'Crater Co', status: 'building', players: [2, 4],
-    url: 'https://nvertd.github.io/Crater-Co/',
+    id: 'crater-co', name: 'Crater Co', status: 'live', players: [2, 4],
+    url: 'https://crater-co.nvertd.workers.dev/',
     about: { en: 'Roll dice and grow a colony on the moon.' },
     art: moonColony(),
   },
