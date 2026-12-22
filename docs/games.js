@@ -114,7 +114,7 @@ export const GAMES = [
   {
     id: 'daggers-of-rome', name: 'Daggers of Rome', status: 'live', players: [5, 10],
     url: 'https://daggers-of-rome.nvertd.workers.dev/',
-    about: { en: 'Save Caesar, or hide your dagger well.' },
+    about: { en: 'Serve Camelot, or make its quests fail.' },
     art: romanDagger(),
   },
 ];
