@@ -85,8 +85,7 @@ export const GAMES = [
   },
   {
     id: 'tic-tac-cube', name: 'Tic Tac Cube', status: 'live', players: [2, 2],
-    // Change to https://nvertd.github.io/Tic-Tac-Cube/ once GitHub Pages is on for that repo.
-    url: 'https://tic-tac-cube.nvertd.workers.dev/',
+    url: 'https://nvertd.github.io/Tic-Tac-Cube/',
     about: { en: 'Tic tac toe in every direction of a 3D cube.' },
     art: cubeLayers(),
   },
