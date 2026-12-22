@@ -14,7 +14,7 @@
 const move = (to, shapes) => `<g class="move" style="--to:${to}">${shapes}</g>`;
 // Colors as light mode, dark mode.
 const BLUE = 'light-dark(#0a679e, #5cc0f5)', ORANGE = 'light-dark(#b0430c, #ff9a6b)', PINK = 'light-dark(#bd4081, #e34f9b)';
-const RED = 'light-dark(#b5321f, #ff8371)', OLIVE = 'light-dark(#3d7626, #8fcf6a)';
+const RED = 'light-dark(#b5321f, #ff8371)';
 const TEAL = 'light-dark(#1f7a67, #45c4a6)';
 const cross = (x, y, r, w) => `<path d="M${x - r} ${y - r}l${2 * r} ${2 * r}M${x + r} ${y - r}l${-2 * r} ${2 * r}" style="fill:none;stroke:${BLUE};stroke-width:${w};stroke-linecap:round"/>`;
 const ring = (x, y, r, w) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:${ORANGE};stroke-width:${w}"/>`;
@@ -71,19 +71,11 @@ function moonColony() {
     <g style="fill:var(--line)"><ellipse cx="29" cy="83" rx="7" ry="2.300"/><ellipse cx="68" cy="81" rx="5" ry="1.700"/><ellipse cx="51" cy="87" rx="4" ry="1.300"/></g>`;
 }
 
-function romanDagger() {
-  // A laurel wreath that parts around a dagger.
-  const branch = dir => {
-    const x = n => 50 + dir * n;
-    let out = `<path d="M${x(7)} 84C${x(34)} 77 ${x(38)} 46 ${x(24)} 24" style="fill:none;stroke:${OLIVE};stroke-width:2.5;stroke-linecap:round"/>`;
-    for (const [px, py, a] of [[22, 77, 62], [30, 66, 40], [33, 53, 18], [31, 40, -4], [26, 28, -24]]) {
-      out += `<ellipse cx="${x(px + 4)}" cy="${py - 4}" rx="4" ry="8" transform="rotate(${dir * a} ${x(px + 4)} ${py - 4})" style="fill:${OLIVE}"/>`;
-    }
-    return move(`translate(${dir * 5}px, 0)`, out);
-  };
-  return branch(-1) + branch(1) + move('translate(0, 7px)', `<path d="M42 40h16L50 80z" style="fill:var(--face);stroke:${RED};stroke-width:2.5;stroke-linejoin:round"/>
-    <path d="M50 46v16" style="stroke:${RED};stroke-width:2;stroke-linecap:round"/>
-    <path d="M36 40h28M50 40V21M44 19h12" style="fill:none;stroke:${RED};stroke-width:4;stroke-linecap:round"/>`);
+function wizardHat() {
+  const star = (x, y, r) => `<path d="M${x} ${y - r}l${r * .3} ${r * .7} ${r * .7} ${r * .3} ${-r * .7} ${r * .3} ${-r * .3} ${r * .7} ${-r * .3} ${-r * .7} ${-r * .7} ${-r * .3} ${r * .7} ${-r * .3}z" style="fill:${RED}"/>`;
+  return `<path d="M12 74c14-9 62-9 76 0-16 11-60 11-76 0z" style="fill:var(--raise);stroke:${BLUE};stroke-width:2.5;stroke-linejoin:round"/>
+    ${move('translate(0, -7px)', `<path d="M58 14l17 56c-14 6-36 6-50 0C35 52 43 30 58 14z" style="fill:color-mix(in srgb, ${BLUE} 22%, var(--surface));stroke:${BLUE};stroke-width:2.5;stroke-linejoin:round"/>${star(50, 48, 8)}${star(60, 60, 4)}`)}
+    ${move('translate(5px, -4px)', star(82, 28, 7))}${move('translate(-5px, -3px)', star(22, 40, 5))}`;
 }
 
 export const GAMES = [
@@ -112,9 +104,9 @@ export const GAMES = [
     art: moonColony(),
   },
   {
-    id: 'daggers-of-rome', name: 'Daggers of Rome', status: 'live', players: [5, 10],
-    url: 'https://daggers-of-rome.nvertd.workers.dev/',
+    id: 'merlins-secret', name: 'Merlin’s Secret', status: 'live', players: [5, 10],
+    url: 'https://nvertd.github.io/Merlins-Secret/',
     about: { en: 'Serve Camelot, or make its quests fail.' },
-    art: romanDagger(),
+    art: wizardHat(),
   },
 ];
