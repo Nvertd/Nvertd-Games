@@ -6,7 +6,9 @@
 //   status   'live' (playable), 'building' or 'planned'
 //   players  [fewest, most]
 //   url      the game's page; required once the status is 'live'
-//   about    one short sentence per language, under 60 characters
+//   bots     true if players can add bots (shows a robot icon)
+//   spectate true if people can watch without playing (shows an eye icon)
+//   about    one short sentence in en, zh-Hant and ja, under 60 characters each
 //   art      optional SVG shapes on a 100 x 100 canvas. Without it the card shows the
 //            first letter of the name. Wrap a part in move('css transform', shapes) and
 //            it slides in from there, and back out when the card is hovered.
@@ -80,33 +82,53 @@ function wizardHat() {
 
 export const GAMES = [
   {
-    id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6],
+    id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6], bots: true,
     url: 'https://nvertd.github.io/Trip-O/',
-    about: { en: 'Find three of a kind. Remember everything.' },
+    about: {
+      en: 'Find three of a kind. Remember everything.',
+      'zh-Hant': '找出三張相同的牌，記住一切。',
+      ja: '同じ数字を3枚。すべてを覚えよう。',
+    },
     art: threeCards(),
   },
   {
-    id: 'super-tic-tac-toe', name: 'Super Tic Tac Toe', status: 'live', players: [2, 2],
+    id: 'super-tic-tac-toe', name: 'Super Tic Tac Toe', status: 'live', players: [2, 2], bots: true,
     url: 'https://nvertd.github.io/Super-Tic-Tac-Toe/',
-    about: { en: 'Nine small boards inside one big board.' },
+    about: {
+      en: 'Nine small boards inside one big board.',
+      'zh-Hant': '一個大棋盤，裡面有九個小棋盤。',
+      ja: '大きな盤の中に、小さな盤が九つ。',
+    },
     art: nineBoards(),
   },
   {
-    id: 'tic-tac-cube', name: 'Tic Tac Cube', status: 'live', players: [2, 2],
+    id: 'tic-tac-cube', name: 'Tic Tac Cube', status: 'live', players: [2, 2], bots: true,
     url: 'https://nvertd.github.io/Tic-Tac-Cube/',
-    about: { en: 'Tic tac toe in every direction of a 3D cube.' },
+    about: {
+      en: 'Tic tac toe in every direction of a 3D cube.',
+      'zh-Hant': '在立體方塊中，朝任何方向連成一線。',
+      ja: '立体キューブのあらゆる方向で一列をそろえよう。',
+    },
     art: cubeLayers(),
   },
   {
-    id: 'crater-co', name: 'Crater Co', status: 'live', players: [2, 4],
+    id: 'crater-co', name: 'Crater Co', status: 'live', players: [2, 4], bots: true,
     url: 'https://crater-co.nvertd.workers.dev/',
-    about: { en: 'Roll dice and grow a colony on the moon.' },
+    about: {
+      en: 'Roll dice and grow a colony on the moon.',
+      'zh-Hant': '擲骰子，打造你的月球殖民地。',
+      ja: 'サイコロを振って、月面コロニーを育てよう。',
+    },
     art: moonColony(),
   },
   {
     id: 'merlins-secret', name: 'Merlin’s Secret', status: 'live', players: [5, 10],
     url: 'https://nvertd.github.io/Merlins-Secret/',
-    about: { en: 'Serve Camelot, or make its quests fail.' },
+    about: {
+      en: 'Serve Camelot, or make its quests fail.',
+      'zh-Hant': '效忠卡美洛，或讓任務失敗。',
+      ja: 'キャメロットに尽くすか、クエストを失敗させるか。',
+    },
     art: wizardHat(),
   },
 ];
