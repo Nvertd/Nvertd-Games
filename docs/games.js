@@ -196,7 +196,7 @@ export const GAMES = [
   },
   {
     id: 'ice-breaker', name: 'Ice Breaker', status: 'live', players: [2, 6], bots: true,
-    url: 'https://ice-breaker.nvertd.workers.dev/',
+    url: 'https://nvertd.github.io/Ice-Breaker/',
     about: {
       en: 'Lay number tiles and rearrange the whole table.',
       'zh-Hant': '打出數字牌，重新排列整張桌面。',
