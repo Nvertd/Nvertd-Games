@@ -9,6 +9,8 @@
 //   bots     true if players can add bots (shows a robot icon)
 //   spectate true if people can watch without playing (shows an eye icon)
 //   about    one short sentence in en, zh-Hant and ja, under 60 characters each
+//   info     what the game is about, two or three sentences in each language, shown by
+//            the info button
 //   art      optional SVG shapes on a 100 x 100 canvas. Without it the card shows the
 //            first letter of the name. Wrap a part in move('css transform', shapes) and
 //            it slides in from there, and back out when the card is hovered.
@@ -89,6 +91,11 @@ export const GAMES = [
       'zh-Hant': '找出三張相同的牌，記住一切。',
       ja: '同じ数字を3枚。すべてを覚えよう。',
     },
+    info: {
+      en: 'Reveal cards in the middle, or the lowest or highest card in anyone’s hand, to find three of the same number. Win with two sets linked by the numbers on the cards, or with the three 7s.',
+      'zh-Hant': '翻開中央的牌，或任何人手中最小或最大的牌，找出三張相同的數字。收集兩組以牌上數字相連的牌，或湊齊三張 7 就獲勝。',
+      ja: '中央のカードや、誰かの手札で最小か最大のカードをめくり、同じ数字を3枚そろえます。カードの数字でつながる2組か、7を3枚集めれば勝ちです。',
+    },
     art: threeCards(),
   },
   {
@@ -98,6 +105,11 @@ export const GAMES = [
       en: 'Nine small boards inside one big board.',
       'zh-Hant': '一個大棋盤，裡面有九個小棋盤。',
       ja: '大きな盤の中に、小さな盤が九つ。',
+    },
+    info: {
+      en: 'Win three small boards in a row to win the big one. The square you pick decides which small board your opponent plays in next.',
+      'zh-Hant': '贏得連成一線的三個小棋盤，就能拿下大棋盤。你下的格子，會決定對手接著要在哪個小棋盤下。',
+      ja: '小さな盤を3つ一列に取れば勝ちです。あなたが選んだマスで、相手が次に打つ小さな盤が決まります。',
     },
     art: nineBoards(),
   },
@@ -109,6 +121,11 @@ export const GAMES = [
       'zh-Hant': '在立體方塊中，朝任何方向連成一線。',
       ja: '立体キューブのあらゆる方向で一列をそろえよう。',
     },
+    info: {
+      en: 'Fill a straight line across the whole cube, in any direction. Play on 4×4×4 or 5×5×5, and turn on gravity to make pieces fall.',
+      'zh-Hant': '在立方體中朝任何方向連成一整條直線就獲勝。可選 4×4×4 或 5×5×5，也能開啟重力，讓棋子往下掉。',
+      ja: '立体の端から端まで、どの方向でも一直線にそろえれば勝ちです。4×4×4か5×5×5で遊べ、重力をオンにすると駒が下に落ちます。',
+    },
     art: cubeLayers(),
   },
   {
@@ -119,6 +136,11 @@ export const GAMES = [
       'zh-Hant': '擲骰子，打造你的月球殖民地。',
       ja: 'サイコロを振って、月面コロニーを育てよう。',
     },
+    info: {
+      en: 'Roll the dice, and buildings with that number earn credits. Spend them on more buildings, and be the first to finish all four projects of your moon colony.',
+      'zh-Hant': '擲骰子，對應數字的建築就會賺進月幣。用月幣蓋更多建築，最先完成月球殖民地的四項計畫就獲勝。',
+      ja: 'サイコロを振ると、その数字の建物がお金を稼ぎます。建物を増やし、月面コロニーの4つの計画を最初に完成させた人の勝ちです。',
+    },
     art: moonColony(),
   },
   {
@@ -128,6 +150,11 @@ export const GAMES = [
       en: 'Serve Camelot, or make its quests fail.',
       'zh-Hant': '效忠卡美洛，或讓任務失敗。',
       ja: 'キャメロットに尽くすか、クエストを失敗させるか。',
+    },
+    info: {
+      en: 'Everyone gets a secret role. The loyal need three of five quests to succeed, while hidden traitors try to make them fail. Merlin knows the traitors, but must not be found out.',
+      'zh-Hant': '每個人都有秘密身分。忠臣要讓五個任務中的三個成功，隱藏的叛徒則想讓任務失敗。梅林知道誰是叛徒，但不能被識破。',
+      ja: '全員に秘密の役割が配られます。忠臣は5つのクエストのうち3つの成功を目指し、潜む裏切り者は失敗を狙います。マーリンは裏切り者を知っていますが、正体を見破られてはいけません。',
     },
     art: wizardHat(),
   },

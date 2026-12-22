@@ -13,6 +13,7 @@ test('every game entry is complete', () => {
     assert.ok(['live', 'building', 'planned'].includes(g.status), `${g.id}: status`);
     assert.ok(g.players.length === 2 && g.players[0] <= g.players[1], `${g.id}: players`);
     for (const lang of Object.keys(LANGUAGES)) assert.ok(g.about[lang] && g.about[lang].length < 60, `${g.id}: about in ${lang}`);
+    if (g.info) for (const lang of Object.keys(LANGUAGES)) assert.ok(g.info[lang], `${g.id}: info in ${lang}`);
     if (g.status === 'live') assert.match(g.url ?? '', /^https:\/\//, `${g.id}: url`);
   }
 });

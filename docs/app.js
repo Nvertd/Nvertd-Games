@@ -19,6 +19,7 @@ const PERSON = '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 
 const ROBOT = '<path d="M12 8V4.500M9.500 13v1M14.500 13v1M2.500 12v3M21.500 12v3"/><rect x="5.500" y="8" width="13" height="11" rx="2.500"/>';
 const EYE = '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>';
 const GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5.5 5.5 5.5 12.5 0 18M12 3c-5.5 5.5-5.5 12.5 0 18"/>';
+const INFO = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/>';
 const root = document.documentElement;
 function paintTheme() {
   const light = root.dataset.theme === 'light';
@@ -63,17 +64,59 @@ function card(game, i) {
   const count = min === max ? `${min}` : `${min}\u2013${max}`;
   // An icon with its meaning as a tooltip and for screen readers.
   const fact = (path, label, text) => el('span', { className: 'fact', title: label }, svg('0 0 24 24', path), text && el('span', { ariaHidden: 'true' }, text), el('span', { className: 'sr' }, label));
-  const facts = el('span', { className: 'facts' },
-    game.spectate && fact(EYE, t('spectate')), game.bots && fact(ROBOT, t('bots')), fact(PERSON, t('players', { n: count }), count));
+  const about = text => text[language()] ?? text.en;
   const art = el('span', { className: 'art' }, game.art ? svg('0 0 100 100', game.art) : el('span', { className: 'letter', ariaHidden: 'true' }, game.name[0]));
-  const body = el('span', { className: 'body' },
-    el('span', { className: 'head' }, el('h2', {}, game.name), facts),
-    el('span', { className: 'about' }, game.about[language()] ?? game.about.en),
+  const body = el('div', { className: 'body' },
+    // The link covers the whole card, so the info button can sit on top of it.
+    el('div', { className: 'head' }, el('h2', {}, live ? el('a', { href: game.url }, game.name) : game.name), fact(PERSON, t('players', { n: count }), count)),
+    el('p', { className: 'about' }, about(game.about)),
     !live && el('span', { className: 'status' }, t(game.status)));
-  const box = live ? el('a', { className: 'card live', href: game.url }, art, body) : el('div', { className: 'card' }, art, body);
-  box.style.setProperty('--i', i);
-  return el('li', {}, box);
+  const box = el('div', { className: live ? 'card live' : 'card' }, art, body);
+  const corner = el('div', { className: 'facts' }, game.spectate && fact(EYE, t('spectate')), game.bots && fact(ROBOT, t('bots')));
+  const item = el('li', {}, box, corner);
+  if (game.info) addInfo(item, corner, `info-${game.id}`, t('about', { name: game.name }), about(game.info));
+  item.style.setProperty('--i', i);
+  return item;
 }
+
+// Hovering shows the text while the pointer is there; a click or tap keeps it open.
+let closeInfo = null;
+function addInfo(item, corner, id, label, text) {
+  const bubble = el('p', { id, className: 'bubble', hidden: true }, text);
+  const button = el('button', { type: 'button', className: 'iconbtn info', ariaLabel: label, ariaExpanded: 'false' }, svg('0 0 24 24', INFO));
+  button.setAttribute('aria-controls', id);
+  let kept = false;
+  const close = () => {
+    kept = false;
+    bubble.hidden = true;
+    button.ariaExpanded = 'false';
+    item.classList.remove('open');
+    if (closeInfo === close) closeInfo = null;
+  };
+  const open = () => {
+    if (closeInfo !== close) closeInfo?.();
+    closeInfo = close;
+    bubble.hidden = false;
+    button.ariaExpanded = 'true';
+    item.classList.add('open');
+    bubble.classList.remove('above');
+    // Open upwards when there is no room left below.
+    if (bubble.getBoundingClientRect().bottom > innerHeight - 8 && button.getBoundingClientRect().top > bubble.offsetHeight + 16) bubble.classList.add('above');
+  };
+  button.onpointerenter = e => { if (e.pointerType === 'mouse') open(); };
+  button.onpointerleave = e => { if (e.pointerType === 'mouse' && !kept) close(); };
+  button.onclick = () => { if (kept) close(); else { open(); kept = true; } };
+  corner.append(button);
+  item.append(bubble);
+}
+// The tap that closes the text does not also open the game underneath.
+let closing = false;
+addEventListener('pointerdown', e => {
+  closing = Boolean(closeInfo) && !e.target.closest?.('.info, .bubble');
+  if (closing) closeInfo();
+});
+addEventListener('click', e => { if (closing && e.target.closest?.('.head a')) e.preventDefault(); closing = false; }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo?.(); });
 
 function credit() {
   const parts = { maker: el('strong', {}, 'Nvertd'), claude: el('a', { href: 'https://claude.ai', target: '_blank', rel: 'noopener' }, 'Claude') };
@@ -83,6 +126,7 @@ function credit() {
 const order = ['live', 'building', 'planned'];
 const games = [...GAMES].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
 function paint() {
+  closeInfo?.();
   document.title = $('title').textContent = t('title');
   $('tagline').textContent = t('tagline');
   $('credit').replaceChildren(...credit());
