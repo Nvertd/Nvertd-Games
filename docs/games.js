@@ -82,6 +82,19 @@ function wizardHat() {
     ${move('translate(5px, -4px)', star(82, 28, 7))}${move('translate(-5px, -3px)', star(22, 40, 5))}`;
 }
 
+function cityBoard() {
+  const GREEN = 'light-dark(#3fa65c, #4cb469)', GOLD = 'light-dark(#ec8230, #f08a3c)', NAVY = 'light-dark(#3f5ccb, #6a86f0)';
+  const cell = (x, y, color, band) => `<rect x="${x}" y="${y}" width="16" height="16" rx="2.5" style="fill:var(--raise);stroke:var(--line)"/>${color ? `<rect x="${x + band[0]}" y="${y + band[1]}" width="${band[2]}" height="${band[3]}" rx="1" style="fill:${color}"/>` : ''}`;
+  let out = '';
+  for (const i of [0, 1, 2, 3, 4]) {
+    const k = 8 + i * 17, inner = i > 0 && i < 4;
+    out += cell(k, 8, inner && RED, [1, 12, 14, 3]) + cell(k, 76, inner && BLUE, [1, 1, 14, 3]);
+    if (inner) out += cell(8, k, GOLD, [12, 1, 3, 14]) + cell(76, k, GREEN, [1, 1, 3, 14]);
+  }
+  const tower = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" style="fill:${color}"/>`;
+  return out + move('translate(0, 7px)', tower(34, 48, 9, 22, GOLD)) + move('translate(0, -5px)', tower(45, 33, 11, 37, NAVY)) + move('translate(0, 9px)', tower(58, 53, 9, 17, GREEN));
+}
+
 export const GAMES = [
   {
     id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6], bots: true,
@@ -157,5 +170,20 @@ export const GAMES = [
       ja: '全員に秘密の役割が配られます。忠臣は5つのクエストのうち3つの成功を目指し、潜む裏切り者は失敗を狙います。マーリンは裏切り者を知っていますが、正体を見破られてはいけません。',
     },
     art: wizardHat(),
+  },
+  {
+    id: 'conglomerate', name: 'Conglomerate', status: 'live', players: [2, 6], bots: true,
+    url: 'https://conglomerate.nvertd.workers.dev/',
+    about: {
+      en: 'Buy the world, one city at a time.',
+      'zh-Hant': '一座城市接一座城市，買下全世界。',
+      ja: '街をひとつずつ、世界を買い占めよう。',
+    },
+    info: {
+      en: 'Roll the dice, buy lands in eight cities and charge rent to whoever stops there. Trade and bid to own a whole city, then build on it. The last player who is not bankrupt wins.',
+      'zh-Hant': '擲骰子，買下八座城市的土地，向停在上面的人收租。透過交易和競標拿下整座城市，再蓋房子。最後一個沒有破產的玩家獲勝。',
+      ja: 'サイコロを振って8つの街の土地を買い、止まった人から家賃を受け取ります。交換や競売で街をまるごと手に入れ、家を建てましょう。最後まで破産しなかった人の勝ちです。',
+    },
+    art: cityBoard(),
   },
 ];
