@@ -95,6 +95,14 @@ function cityBoard() {
   return out + move('translate(0, 7px)', tower(34, 48, 9, 22, GOLD)) + move('translate(0, -5px)', tower(45, 33, 11, 37, NAVY)) + move('translate(0, 9px)', tower(58, 53, 9, 17, GREEN));
 }
 
+function iceTiles() {
+  const GREEN = 'light-dark(#2a7d33, #6fce74)', ICE = 'light-dark(#0b7f99, #8fe3f2)';
+  const tile = (x, y, inside) => `<rect x="${x}" y="${y}" width="25" height="34" rx="5" style="fill:var(--face);stroke:var(--face-line)"/>${inside}`;
+  const number = (x, y, n, c) => tile(x, y, `<text x="${x + 12.5}" y="${y + 24}" text-anchor="middle" style="fill:${c};font-size:20px;font-weight:800">${n}</text>`);
+  const flake = `<path d="M50 40v20M41.300 45l17.400 10M58.700 45l-17.400 10M50 44l-2.500-2.500M50 44l2.500-2.500M50 56l-2.500 2.500M50 56l2.500 2.500" style="fill:none;stroke:${ICE};stroke-width:2.200;stroke-linecap:round"/>`;
+  return move('translate(-5px, 3px) rotate(-4deg)', number(8.5, 33, 6, GREEN)) + move('translate(5px, 3px) rotate(4deg)', number(66.5, 33, 8, GREEN)) + move('translate(0, -8px)', tile(37.5, 33, flake));
+}
+
 export const GAMES = [
   {
     id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6], bots: true,
@@ -185,5 +193,20 @@ export const GAMES = [
       ja: 'サイコロを振って8つの街の土地を買い、止まった人から家賃を受け取ります。交換や競売で街をまるごと手に入れ、家を建てましょう。最後まで破産しなかった人の勝ちです。',
     },
     art: cityBoard(),
+  },
+  {
+    id: 'ice-breaker', name: 'Ice Breaker', status: 'live', players: [2, 6], bots: true,
+    url: 'https://ice-breaker.nvertd.workers.dev/',
+    about: {
+      en: 'Lay number tiles and rearrange the whole table.',
+      'zh-Hant': '打出數字牌，重新排列整張桌面。',
+      ja: '数字タイルを出して、場をまるごと組み替えよう。',
+    },
+    info: {
+      en: 'Lay runs and groups of number tiles, and take apart any set on the table to fit in more. Your first move needs 30 points. The first to empty their rack wins.',
+      'zh-Hant': '打出順子或同數字的牌組，也能拆開桌上任何牌組，好放進更多牌。第一次出牌要滿 30 分。最先出完手牌的人獲勝。',
+      ja: '数字タイルの連番や同じ数字の組を出します。場の組を崩して組み替え、さらに出すこともできます。最初の一手は30点以上が必要です。最初に手持ちをなくした人の勝ちです。',
+    },
+    art: iceTiles(),
   },
 ];
