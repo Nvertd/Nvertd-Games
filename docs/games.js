@@ -1,0 +1,99 @@
+// Every game on the page, one entry each. Playable games are always listed first;
+// otherwise the page keeps the order used here.
+//
+//   id       lowercase letters, numbers and dashes, unique
+//   name     as shown on the card
+//   status   'live' (playable), 'building' or 'planned'
+//   players  [fewest, most]
+//   url      the game's page; required once the status is 'live'
+//   about    one short sentence per language, under 60 characters
+//   art      optional SVG shapes on a 100 x 100 canvas. Without it the card shows the
+//            first letter of the name. Wrap a part in move('css transform', shapes) and
+//            it slides in from there, and back out when the card is hovered.
+
+const move = (to, shapes) => `<g class="move" style="--to:${to}">${shapes}</g>`;
+// Colors as light mode, dark mode.
+const BLUE = 'light-dark(#0a679e, #5cc0f5)', ORANGE = 'light-dark(#b0430c, #ff9a6b)', PINK = 'light-dark(#bd4081, #e34f9b)';
+const TEAL = 'light-dark(#1f7a67, #45c4a6)';
+const cross = (x, y, r, w) => `<path d="M${x - r} ${y - r}l${2 * r} ${2 * r}M${x + r} ${y - r}l${-2 * r} ${2 * r}" style="fill:none;stroke:${BLUE};stroke-width:${w};stroke-linecap:round"/>`;
+const ring = (x, y, r, w) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:${ORANGE};stroke-width:${w}"/>`;
+
+function threeCards() {
+  const card = `<rect x="33" y="26" width="34" height="48" rx="5" style="fill:var(--face);stroke:var(--face-line)"/>
+    <text x="50" y="59" text-anchor="middle" style="fill:${PINK};font-size:27px;font-weight:800">5</text>`;
+  return [-1, 1, 0].map(i => `<g transform="translate(${i * 25} ${Math.abs(i) * 4}) rotate(${i * 9} 50 50)">${move(`translate(${i * 5}px, ${i ? 1 : -6}px)`, card)}</g>`).join('');
+}
+
+function nineBoards() {
+  const won = { 0: 'x', 4: 'x', 2: 'o', 7: 'o' };
+  const small = { 1: 'x..o.x...', 3: 'o...x..o.', 5: '.x.o....x', 6: '..x.o....', 8: 'x...o.o..' };
+  let out = '';
+  for (let b = 0; b < 9; b++) {
+    const cx = b % 3 - 1, cy = Math.floor(b / 3) - 1, x = 50 + cx * 27, y = 50 + cy * 27;
+    let s = `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="3.500" style="fill:var(--raise);stroke:var(--line)"/>`;
+    if (won[b]) s += won[b] === 'x' ? cross(x, y, 6, 3) : ring(x, y, 6.5, 3);
+    else [...small[b]].forEach((m, i) => {
+      const px = x + (i % 3 - 1) * 7, py = y + (Math.floor(i / 3) - 1) * 7;
+      s += m === 'x' ? cross(px, py, 1.7, 1.3) : m === 'o' ? ring(px, py, 1.9, 1.3) : `<circle cx="${px}" cy="${py}" r=".7" style="fill:var(--line)"/>`;
+    });
+    out += move(`translate(${cx * 4}px, ${cy * 4}px)`, s);
+  }
+  return out;
+}
+
+function cubeLayers() {
+  const W = 37, H = 13; // half the width and height of one layer, seen at an angle
+  const at = (r, c, y) => [50 + (c - r) * W / 4, y + (c + r - 4) * H / 4];
+  const pieces = [[[3, 0, 'o'], [1, 3, 'x']], [[2, 1, 'o'], [2, 3, 'x']], [[1, 2, 'o'], [3, 1, 'x']], [[0, 3, 'o'], [1, 1, 'x']]];
+  // Drawn from the bottom layer up, so each layer covers the one below.
+  return pieces.map((marks, layer) => {
+    const y = 77 - layer * 18;
+    let s = `<path d="M50 ${y - H}L${50 + W} ${y}L50 ${y + H}L${50 - W} ${y}z" style="fill:var(--raise);stroke:var(--line);stroke-linejoin:round"/>`;
+    for (const i of [1, 2, 3]) {
+      s += `<path d="M${at(i, 0, y)}L${at(i, 4, y)}M${at(0, i, y)}L${at(4, i, y)}" style="stroke:var(--line);stroke-width:.7"/>`;
+    }
+    for (const [r, c, who] of marks) {
+      const [x, py] = at(r + .5, c + .5, y);
+      s += `<ellipse cx="${x}" cy="${py}" rx="5" ry="2.200" style="fill:${who === 'o' ? ORANGE : BLUE}"/>`;
+    }
+    return move(`translate(0, ${(1.5 - layer) * 4}px)`, s);
+  }).join('');
+}
+
+function moonColony() {
+  const pip = (x, y) => `<circle cx="${x}" cy="${y}" r="2" style="fill:${TEAL}"/>`;
+  return `<g style="fill:var(--line)"><circle cx="16" cy="24" r="1.200"/><circle cx="37" cy="13" r=".9"/><circle cx="54" cy="25" r="1.200"/><circle cx="90" cy="14" r="1"/><circle cx="91" cy="45" r="1.200"/></g>
+    ${move('translate(5px, -7px) rotate(24deg)', `<g transform="rotate(12 72 33)"><rect x="60" y="21" width="24" height="24" rx="5" style="fill:var(--face);stroke:var(--face-line)"/>${pip(66, 27)}${pip(78, 27)}${pip(72, 33)}${pip(66, 39)}${pip(78, 39)}</g>`)}
+    ${move('translate(0, 9px)', `<path d="M20 74a21 21 0 0 1 42 0z" style="fill:color-mix(in srgb, ${TEAL} 22%, var(--surface));stroke:${TEAL};stroke-width:2"/>
+      <path d="M28 74V65h7v9M38 74V59h8v15M49 74v-7h6v7" style="fill:${TEAL}"/>`)}
+    <path d="M6 82Q50 62 94 82V88Q94 92 90 92H10Q6 92 6 88z" style="fill:var(--raise);stroke:var(--line)"/>
+    <g style="fill:var(--line)"><ellipse cx="29" cy="83" rx="7" ry="2.300"/><ellipse cx="68" cy="81" rx="5" ry="1.700"/><ellipse cx="51" cy="87" rx="4" ry="1.300"/></g>`;
+}
+
+export const GAMES = [
+  {
+    id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6],
+    url: 'https://nvertd.github.io/Trip-O/',
+    about: { en: 'Find three of a kind. Remember everything.' },
+    art: threeCards(),
+  },
+  {
+    id: 'super-tic-tac-toe', name: 'Super Tic Tac Toe', status: 'live', players: [2, 2],
+    url: 'https://nvertd.github.io/Super-Tic-Tac-Toe/',
+    about: { en: 'Nine small boards inside one big board.' },
+    art: nineBoards(),
+  },
+  {
+    id: 'tic-tac-cube', name: 'Tic Tac Cube', status: 'live', players: [2, 2],
+    // Change to https://nvertd.github.io/Tic-Tac-Cube/ once GitHub Pages is on for that repo.
+    url: 'https://tic-tac-cube.nvertd.workers.dev/',
+    about: { en: 'Tic tac toe in every direction of a 3D cube.' },
+    art: cubeLayers(),
+  },
+  {
+    id: 'crater-co', name: 'Crater Co', status: 'building', players: [2, 4],
+    url: 'https://nvertd.github.io/Crater-Co/',
+    about: { en: 'Roll dice and grow a colony on the moon.' },
+    art: moonColony(),
+  },
+];
