@@ -181,16 +181,16 @@ export const GAMES = [
   },
   {
     id: 'conglomerate', name: 'Conglomerate', status: 'live', players: [2, 6], bots: true,
-    url: 'https://conglomerate.nvertd.workers.dev/',
+    url: 'https://nvertd.github.io/Conglomerate/',
     about: {
-      en: 'Buy the world, one city at a time.',
-      'zh-Hant': '一座城市接一座城市，買下全世界。',
-      ja: '街をひとつずつ、世界を買い占めよう。',
+      en: 'Buy a whole city, one street at a time.',
+      'zh-Hant': '一條街接一條街，買下整座城市。',
+      ja: '通りをひとつずつ、街をまるごと買い占めよう。',
     },
     info: {
-      en: 'Roll the dice, buy lands in eight cities and charge rent to whoever stops there. Trade and bid to own a whole city, then build on it. The last player who is not bankrupt wins.',
-      'zh-Hant': '擲骰子，買下八座城市的土地，向停在上面的人收租。透過交易和競標拿下整座城市，再蓋房子。最後一個沒有破產的玩家獲勝。',
-      ja: 'サイコロを振って8つの街の土地を買い、止まった人から家賃を受け取ります。交換や競売で街をまるごと手に入れ、家を建てましょう。最後まで破産しなかった人の勝ちです。',
+      en: 'Pick one of eight cities, roll the dice, buy its lands and charge rent to whoever stops there. Trade and bid to own a whole area, then build on it. The last player who is not bankrupt wins.',
+      'zh-Hant': '從八座城市中選一座，擲骰子買下土地，向停在上面的人收租。透過交易和競標拿下整個區域，再蓋房子。最後一個沒有破產的玩家獲勝。',
+      ja: '8つの街から1つを選び、サイコロを振って土地を買い、止まった人から家賃を受け取ります。交換や競売でエリアをまるごと手に入れ、家を建てましょう。最後まで破産しなかった人の勝ちです。',
     },
     art: cityBoard(),
   },
