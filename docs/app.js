@@ -125,6 +125,7 @@ function credit() {
 
 const order = ['live', 'building', 'planned'];
 const games = [...GAMES].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+root.style.setProperty('--count', games.length); // for the number of cards per row
 function paint() {
   closeInfo?.();
   document.title = $('title').textContent = t('title');

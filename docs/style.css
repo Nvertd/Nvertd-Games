@@ -46,7 +46,7 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .credit a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .build { font-size: .8125rem; }
 
-/* ---- Cards: a row on phones, a tile on wide screens ---- */
+/* ---- Cards: a row on phones, tiles everywhere else ---- */
 .games { list-style: none; padding: 0; display: grid; gap: 12px; }
 .games li { position: relative; }
 .games li.open { z-index: 3; }
@@ -87,12 +87,10 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes settle { from { transform: var(--to); } }
 
-@media (min-width: 861px) {
-  .page { width: min(100%, 1120px); min-height: 100dvh; padding: 56px 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 64px; align-items: center; }
-  .brand { gap: 14px; position: sticky; top: 56px; }
-  h1 { font-size: 4rem; }
-  .tagline { font-size: 1.0625rem; }
-  .games { grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Tiles, as many per row as fit. Cards stay about 312px wide and the rows get longer. */
+@media (min-width: 620px) {
+  .page { width: 100%; padding: 32px 24px; }
+  .games { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
   .card { grid-template: auto 1fr / minmax(0, 1fr); }
   .art { padding: 18px 0 0; }
   .art svg { max-width: 148px; }
@@ -100,8 +98,20 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
   .head { flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 2px 10px; }
   .body { justify-content: flex-start; padding: 14px 18px 18px; }
 }
-@media (min-width: 861px) and (max-width: 1100px) {
-  .page { padding: 56px 24px; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; }
+/* Title on the left, games on the right */
+@media (min-width: 861px) {
+  .page { min-height: 100dvh; padding: 56px 24px; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .brand { gap: 14px; position: sticky; top: 56px; }
   h1 { font-size: 3rem; }
+  .tagline { font-size: 1.0625rem; }
 }
+@media (min-width: 1101px) {
+  /* --fit is what the screen has room for, --count (set in app.js) the number of games. */
+  .page { --fit: 2; --across: min(var(--fit), var(--count, 2)); padding: 56px 40px; grid-template-columns: 336px minmax(0, calc(var(--across) * 328px - 16px)); gap: 64px; justify-content: center; }
+  h1 { font-size: 4rem; }
+}
+@media (min-width: 1470px) { .page { --fit: 3; } }
+@media (min-width: 1800px) { .page { --fit: 4; } }
+@media (min-width: 2130px) { .page { --fit: 5; } }
+@media (min-width: 2460px) { .page { --fit: 6; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
