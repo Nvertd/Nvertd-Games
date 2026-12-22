@@ -96,11 +96,11 @@ function cityBoard() {
 }
 
 function iceTiles() {
-  const GREEN = 'light-dark(#2a7d33, #6fce74)', ICE = 'light-dark(#0b7f99, #8fe3f2)';
+  const YELLOW = 'light-dark(#c99700, #ffd84a)', ICE = 'light-dark(#0b7f99, #8fe3f2)';
   const tile = (x, y, inside) => `<rect x="${x}" y="${y}" width="25" height="34" rx="5" style="fill:var(--face);stroke:var(--face-line)"/>${inside}`;
   const number = (x, y, n, c) => tile(x, y, `<text x="${x + 12.5}" y="${y + 24}" text-anchor="middle" style="fill:${c};font-size:20px;font-weight:800">${n}</text>`);
   const flake = `<path d="M50 40v20M41.300 45l17.400 10M58.700 45l-17.400 10M50 44l-2.500-2.500M50 44l2.500-2.500M50 56l-2.500 2.500M50 56l2.500 2.500" style="fill:none;stroke:${ICE};stroke-width:2.200;stroke-linecap:round"/>`;
-  return move('translate(-5px, 3px) rotate(-4deg)', number(8.5, 33, 6, GREEN)) + move('translate(5px, 3px) rotate(4deg)', number(66.5, 33, 8, GREEN)) + move('translate(0, -8px)', tile(37.5, 33, flake));
+  return move('translate(-5px, 3px) rotate(-4deg)', number(8.5, 33, 6, YELLOW)) + move('translate(5px, 3px) rotate(4deg)', number(66.5, 33, 8, YELLOW)) + move('translate(0, -8px)', tile(37.5, 33, flake));
 }
 
 export const GAMES = [
