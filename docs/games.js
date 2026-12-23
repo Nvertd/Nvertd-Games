@@ -151,7 +151,7 @@ export const GAMES = [
   },
   {
     id: 'crater-co', name: 'Crater Co', status: 'live', players: [2, 4], bots: true,
-    url: 'https://crater-co.nvertd.workers.dev/',
+    url: 'https://nvertd.github.io/Crater-Co/',
     about: {
       en: 'Roll dice and grow a colony on the moon.',
       'zh-Hant': '擲骰子，打造你的月球殖民地。',
