@@ -221,7 +221,7 @@ export const GAMES = [
     art: iceTiles(),
   },
   {
-    id: 'overboard', name: 'Overboard', status: 'building', players: [2, 4],
+    id: 'overboard', name: 'Overboard', status: 'building', players: [2, 6], bots: true,
     about: {
       en: 'Draw one more card, or keep your loot?',
       'zh-Hant': '再抽一張，還是見好就收？',
