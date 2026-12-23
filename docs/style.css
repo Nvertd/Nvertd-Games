@@ -46,6 +46,11 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .credit a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .build { font-size: .8125rem; }
 
+/* Labels of the corner buttons. The browser's own tooltips take too long to appear. */
+@media (hover: hover) {
+  [data-tip]:hover:not([aria-expanded="true"])::after { content: attr(data-tip); font-family: "Red Hat Display", var(--cjk, system-ui), system-ui, sans-serif; position: absolute; top: calc(100% + 4px); right: 0; width: max-content; padding: 6px 10px; border-radius: 8px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 6px 18px #0006; font-size: .875rem; font-weight: 500; line-height: 1.3; pointer-events: none; animation: pop .1s var(--ease); }
+}
+
 /* ---- Cards: a row on phones, tiles everywhere else ---- */
 .games { list-style: none; padding: 0; display: grid; gap: 12px; }
 .games li { position: relative; }
@@ -69,7 +74,7 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .fact-button svg { width: 19px; height: 19px; }
 .iconbtn.fact-button { width: 40px; height: 40px; color: var(--muted); }
 .iconbtn.fact-button:hover, .fact-button[aria-expanded="true"] { background: none; color: var(--ink); }
-.bubble { position: absolute; z-index: 4; top: 40px; right: calc(8px + var(--at) * 40px); width: max-content; max-width: min(300px, 100% - 16px - var(--at) * 40px); padding: 12px 14px; border-radius: 12px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 14px 40px #0008; font-size: .9375rem; line-height: 1.4; text-wrap: pretty; animation: pop .18s var(--ease); }
+.bubble { position: absolute; z-index: 4; top: 40px; right: calc(8px + var(--at) * 40px); width: max-content; max-width: min(300px, 100% - 16px - var(--at) * 40px); padding: 12px 14px; border-radius: 12px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 14px 40px #0008; font-size: .9375rem; line-height: 1.4; text-wrap: pretty; animation: pop .1s var(--ease); }
 .bubble.above { top: auto; bottom: calc(100% - 4px); }
 .about { color: var(--muted); font-size: .9375rem; line-height: 1.35; text-wrap: pretty; }
 .status { margin-top: 4px; padding: 2px 9px; border: 1.5px dashed var(--face-line); border-radius: 7px; font-size: .8125rem; font-weight: 700; }

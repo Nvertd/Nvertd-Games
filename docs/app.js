@@ -24,7 +24,7 @@ const root = document.documentElement;
 function paintTheme() {
   const light = root.dataset.theme === 'light';
   $('theme').replaceChildren(svg('0 0 24 24', light ? MOON : SUN));
-  $('theme').title = $('theme').ariaLabel = t(light ? 'toDark' : 'toLight');
+  $('theme').dataset.tip = $('theme').ariaLabel = t(light ? 'toDark' : 'toLight');
   document.querySelector('meta[name=theme-color]').content = light ? '#e9edf3' : '#36393f';
 }
 $('theme').onclick = () => {
@@ -50,7 +50,7 @@ addEventListener('keydown', e => {
   $('language').focus();
 });
 function paintMenu() {
-  $('language').title = $('language').ariaLabel = t('language');
+  $('language').dataset.tip = $('language').ariaLabel = t('language');
   $('menu').replaceChildren(...Object.entries(LANGUAGES).map(([tag, name]) => el('button', {
     type: 'button', lang: tag, ariaPressed: String(tag === language()),
     onclick: () => { setLanguage(tag); closeMenu(); $('language').focus(); $('games').classList.add('still'); paint(); },
@@ -62,8 +62,8 @@ function card(game, i) {
   const live = game.status === 'live';
   const [min, max] = game.players;
   const count = min === max ? `${min}` : `${min}\u2013${max}`;
-  // An icon with its meaning as a tooltip and for screen readers.
-  const fact = (path, label, text) => el('span', { className: 'fact', title: label }, svg('0 0 24 24', path), text && el('span', { ariaHidden: 'true' }, text), el('span', { className: 'sr' }, label));
+  // An icon with its meaning for screen readers.
+  const fact = (path, label, text) => el('span', { className: 'fact' }, svg('0 0 24 24', path), text && el('span', { ariaHidden: 'true' }, text), el('span', { className: 'sr' }, label));
   const about = text => text[language()] ?? text.en;
   const art = el('span', { className: 'art' }, game.art ? svg('0 0 100 100', game.art) : el('span', { className: 'letter', ariaHidden: 'true' }, game.name[0]));
   const body = el('div', { className: 'body' },
