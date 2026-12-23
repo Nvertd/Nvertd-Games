@@ -221,7 +221,8 @@ export const GAMES = [
     art: iceTiles(),
   },
   {
-    id: 'overboard', name: 'Overboard', status: 'building', players: [2, 6], bots: true,
+    id: 'overboard', name: 'Overboard', status: 'live', players: [2, 6], bots: true,
+    url: 'https://nvertd.github.io/Overboard/',
     about: {
       en: 'Draw one more card, or keep your loot?',
       'zh-Hant': '再抽一張，還是見好就收？',
