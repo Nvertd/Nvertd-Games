@@ -6,6 +6,8 @@ export const STRINGS = {
     building: 'Being built', planned: 'Planned',
     players: '{n} players', bots: 'Bots available', spectate: 'Spectating allowed',
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode', language: 'Language', about: 'About {name}',
+    changeLog: 'Change log', close: 'Close',
+    created: 'Site created', added: '{games} added', released: '{games} released', removed: '{games} removed', inProgress: '{games} being built',
   },
   'zh-Hant': {
     title: 'Nvertd Games', tagline: '和朋友一起玩的線上遊戲。',
@@ -13,6 +15,8 @@ export const STRINGS = {
     building: '製作中', planned: '計畫中',
     players: '{n} 位玩家', bots: '可加入電腦玩家', spectate: '可觀戰',
     toLight: '切換為淺色模式', toDark: '切換為深色模式', language: '語言', about: '關於 {name}',
+    changeLog: '更新紀錄', close: '關閉',
+    created: '網站建立', added: '新增 {games}', released: '{games} 上線', removed: '移除 {games}', inProgress: '{games} 製作中',
   },
   ja: {
     title: 'Nvertd Games', tagline: '友だちと遊べるオンラインゲーム。',
@@ -20,6 +24,8 @@ export const STRINGS = {
     building: '制作中', planned: '予定',
     players: '{n}人用', bots: 'ボット対応', spectate: '観戦できます',
     toLight: 'ライトモードに切り替え', toDark: 'ダークモードに切り替え', language: '言語', about: '{name} について',
+    changeLog: '更新履歴', close: '閉じる',
+    created: 'サイト開設', added: '{games} を追加', released: '{games} を公開', removed: '{games} を削除', inProgress: '{games} を制作中',
   },
 };
 export const LANGUAGES = { en: 'English', 'zh-Hant': '繁體中文', ja: '日本語' };

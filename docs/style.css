@@ -4,7 +4,7 @@
 :root {
   color-scheme: dark;
   --bg: #36393f; --surface: #2f3136; --raise: #40444b; --ink: #f0f1f2; --muted: #b9bbbe; --line: #4f545c;
-  --face: #1e1f22; --face-line: #5d6470; --focus: #8ea1ff;
+  --solid: #e3e5e8; --on-solid: #202225; --face: #1e1f22; --face-line: #5d6470; --focus: #8ea1ff;
   --ease: cubic-bezier(.3, .7, .2, 1);
   font-family: "Red Hat Display", var(--cjk, system-ui), system-ui, sans-serif;
   color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.45;
@@ -12,7 +12,7 @@
 [data-theme="light"] {
   color-scheme: light;
   --bg: #e9edf3; --surface: #fff; --raise: #f6f8fb; --ink: #232b42; --muted: #5a647c; --line: #cbd2de;
-  --face: #fff; --face-line: #cbd2de; --focus: #2f59d9;
+  --solid: #232b42; --on-solid: #fff; --face: #fff; --face-line: #cbd2de; --focus: #2f59d9;
 }
 :root:lang(zh-Hant) { --cjk: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei"; }
 :root:lang(ja) { --cjk: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo"; }
@@ -31,7 +31,7 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .corner { position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top)); right: 12px; display: flex; }
 .iconbtn { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
 .iconbtn:hover { background: var(--surface); }
-.iconbtn svg, .fact svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iconbtn svg, .fact svg, .logbtn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iconbtn svg { width: 22px; height: 22px; }
 .language { position: relative; }
 .menu { position: absolute; right: 0; top: 100%; display: grid; min-width: 150px; padding: 6px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--line), 0 14px 40px #0008; }
@@ -44,12 +44,36 @@ h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height
 .credit, .build { color: var(--muted); font-size: .9375rem; }
 .credit strong { color: var(--ink); }
 .credit a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
-.build { font-size: .8125rem; }
+.build { display: flex; align-items: center; font-size: .8125rem; margin: -8px 0; }
+.logbtn { position: relative; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.logbtn:hover { color: var(--ink); }
+.logbtn svg { width: 16px; height: 16px; }
 
 /* Labels of the corner buttons. The browser's own tooltips take too long to appear. */
 @media (hover: hover) {
   [data-tip]:hover:not([aria-expanded="true"])::after { content: attr(data-tip); font-family: "Red Hat Display", var(--cjk, system-ui), system-ui, sans-serif; position: absolute; top: calc(100% + 4px); right: 0; width: max-content; padding: 6px 10px; border-radius: 8px; background: var(--raise); box-shadow: 0 0 0 1.5px var(--line), 0 6px 18px #0006; font-size: .875rem; font-weight: 500; line-height: 1.3; pointer-events: none; animation: pop .1s var(--ease); }
+  .logbtn[data-tip]:hover::after { right: auto; left: 0; z-index: 6; }
 }
+
+/* ---- Change log ---- */
+dialog { border: 0; border-radius: 18px; padding: 28px; width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; color: var(--ink); background: var(--surface); }
+dialog:focus { outline: none; }
+dialog::backdrop { background: #232b4273; }
+dialog > div { display: grid; gap: 20px; }
+dialog h2 { font-size: 1.375rem; }
+.btn { justify-self: start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--solid); color: var(--on-solid); font: inherit; font-weight: 700; cursor: pointer; transition: transform .15s; }
+.btn:active { transform: scale(.97); }
+.timeline { list-style: none; padding: 0; max-height: min(440px, calc(100dvh - 220px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.timeline li { display: grid; grid-template-columns: 108px 1fr; gap: 28px; padding: 13px 8px 13px 0; position: relative; }
+.timeline span { word-break: keep-all; overflow-wrap: anywhere; }
+.timeline .when { text-align: right; color: var(--muted); font-size: .875rem; line-height: 1.45rem; white-space: nowrap; }
+.when time { display: block; color: #fff; font-size: 1.04rem; font-weight: 600; }
+[data-theme="light"] .when time { color: var(--ink); }
+.when small { display: block; font-size: .75rem; }
+.when time + small { line-height: 1rem; }
+.timeline li::before { content: ""; position: absolute; left: 121px; top: 0; bottom: 0; width: 2px; background: var(--ink); } /* the line */
+.timeline li::after { content: ""; position: absolute; left: 115px; top: calc(13px + .725rem - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--ink); } /* and its dots */
+.timeline li:last-child::before { bottom: auto; height: calc(13px + .725rem); }
 
 /* ---- Cards: a row on phones, tiles everywhere else ---- */
 .games { list-style: none; padding: 0; display: grid; gap: 12px; }

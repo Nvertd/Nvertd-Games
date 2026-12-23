@@ -1,4 +1,5 @@
 import { GAMES } from './games.js';
+import { CHANGES } from './changes.js';
 import { STRINGS, LANGUAGES, language, setLanguage, t } from './strings.js';
 
 const $ = id => document.getElementById(id);
@@ -20,6 +21,7 @@ const ROBOT = '<path d="M12 8V4.500M9.500 13v1M14.500 13v1M2.500 12v3M21.500 12v
 const EYE = '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>';
 const GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5.5 5.5 5.5 12.5 0 18M12 3c-5.5 5.5-5.5 12.5 0 18"/>';
 const INFO = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/>';
+const HISTORY = '<path d="M3.500 12a8.500 8.500 0 1 0 2.800-6.300L3.500 8.200M3.500 3.500v4.700h4.700M12 7.500V12l3 2"/>';
 const root = document.documentElement;
 function paintTheme() {
   const light = root.dataset.theme === 'light';
@@ -122,6 +124,26 @@ addEventListener('pointerdown', e => {
 addEventListener('click', e => { if (closing && e.target.closest?.('.head a')) e.preventDefault(); closing = false; }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') closePopup?.(); });
 
+// ---- Change log ------------------------------------------------------------
+$('log').append(svg('0 0 24 24', HISTORY));
+$('log').onclick = () => {
+  const day = new Intl.DateTimeFormat(language(), { year: 'numeric', month: language() === 'en' ? 'short' : 'numeric', day: 'numeric', timeZone: 'UTC' });
+  const names = new Intl.ListFormat(language());
+  let shown;
+  // The date is written once, beside the first change of its day, and a build on its first entry.
+  const rows = CHANGES.flatMap(c => c.items.map((x, i) => {
+    const same = shown === (shown = x.build);
+    const when = el('div', { className: 'when' }, !i && el('time', { dateTime: c.date }, day.format(new Date(c.date))), !same && el('small', {}, x.build));
+    return el('li', {}, when, el('span', {}, t(x.event === 'building' ? 'inProgress' : x.event, { games: names.format(x.games ?? []) })));
+  }));
+  const close = el('button', { type: 'button', className: 'btn', onclick: () => d.close() }, t('close'));
+  const d = el('dialog', { tabIndex: -1, ariaLabel: t('changeLog'), onclose: () => { d.remove(); $('log').focus(); }, onclick: e => { if (e.target === d) d.close(); } },
+    el('div', {}, el('h2', {}, t('changeLog')), el('ol', { className: 'timeline', tabIndex: 0 }, ...rows), close));
+  document.body.append(d);
+  d.showModal();
+  d.focus({ preventScroll: true });
+};
+
 function credit() {
   const parts = { maker: el('strong', {}, 'Nvertd'), claude: el('a', { href: 'https://claude.ai', target: '_blank', rel: 'noopener' }, 'Claude') };
   return STRINGS[language()].credit.split(/\{(\w+)\}/).map((s, i) => i % 2 ? parts[s] : s);
@@ -136,6 +158,7 @@ function paint() {
   $('tagline').textContent = t('tagline');
   $('credit').replaceChildren(...credit());
   $('build').textContent = t('build', { tag: document.querySelector('meta[name=build]').content });
+  $('log').dataset.tip = $('log').ariaLabel = t('changeLog');
   $('games').replaceChildren(...games.map(card));
   paintMenu();
   paintTheme();
