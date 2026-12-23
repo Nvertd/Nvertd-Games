@@ -103,6 +103,17 @@ function iceTiles() {
   return move('translate(-5px, 3px) rotate(-4deg)', number(8.5, 33, 6, YELLOW)) + move('translate(5px, 3px) rotate(4deg)', number(66.5, 33, 8, YELLOW)) + move('translate(0, -8px)', tile(37.5, 33, flake));
 }
 
+function cardOverboard() {
+  const wave = (y, x) => `<path d="M${x} ${y}q6 -6 12 0t12 0t12 0t12 0t12 0t12 0t12 0" style="fill:none;stroke:${BLUE};stroke-width:2.500;stroke-linecap:round"/>`;
+  return `${move('translate(-4px, 3px) rotate(-5deg)', `<path d="M36 18V60" style="stroke:var(--face-line);stroke-width:2.500;stroke-linecap:round"/>
+      <path d="M40 20Q60 34 58 53H40z" style="fill:color-mix(in srgb, ${RED} 22%, var(--surface));stroke:${RED};stroke-width:2;stroke-linejoin:round"/>
+      <path d="M32 26Q17 38 16 53H32z" style="fill:color-mix(in srgb, ${RED} 22%, var(--surface));stroke:${RED};stroke-width:2;stroke-linejoin:round"/>
+      <path d="M8 60H66L58 77H17z" style="fill:var(--raise);stroke:var(--face-line);stroke-width:2;stroke-linejoin:round"/>`)}
+    ${move('translate(-3px, -14px) rotate(-35deg)', `<g transform="rotate(24 80 57)"><rect x="70" y="43" width="20" height="28" rx="3.500" style="fill:var(--face);stroke:var(--face-line)"/>
+      <path d="M80 50l5 7-5 7-5-7z" style="fill:${ORANGE}"/></g>`)}
+    <path d="M4 76H96V92H4z" style="fill:var(--surface)"/>${wave(77, 8)}${wave(86, 8)}`;
+}
+
 export const GAMES = [
   {
     id: 'trip-o', name: 'Trip-O', status: 'live', players: [3, 6], bots: true,
@@ -208,5 +219,19 @@ export const GAMES = [
       ja: '数字タイルの連番や同じ数字の組を出します。場の組を崩して組み替え、さらに出すこともできます。最初の一手は30点以上が必要です。最初に手持ちをなくした人の勝ちです。',
     },
     art: iceTiles(),
+  },
+  {
+    id: 'overboard', name: 'Overboard', status: 'building', players: [2, 4],
+    about: {
+      en: 'Draw one more card, or keep your loot?',
+      'zh-Hant': '再抽一張，還是見好就收？',
+      ja: 'もう1枚引く？それとも宝を持ち帰る？',
+    },
+    info: {
+      en: 'Draw cards one at a time and stop whenever you like to keep them. Draw a suit you already have this turn and you lose them all. Only your highest card in each suit scores.',
+      'zh-Hant': '一次抽一張牌，隨時可以收手，把牌留下。如果抽到這回合已有的花色，這些牌就全部失去。每種花色只計最大的一張。',
+      ja: 'カードを1枚ずつ引き、好きなところでやめれば自分のものになります。その手番ですでに出たマークを引くと、すべて失います。得点になるのは、各マークの一番大きいカードだけです。',
+    },
+    art: cardOverboard(),
   },
 ];
